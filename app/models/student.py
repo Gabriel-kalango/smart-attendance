@@ -12,3 +12,5 @@ class Student(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
 
     face_template = relationship("FaceTemplate", back_populates="student", uselist=False)
+    voice_template = relationship("VoiceTemplate", back_populates="student", uselist=False)
+    fingerprint_template = relationship("FingerprintTemplate", back_populates="student", uselist=False)

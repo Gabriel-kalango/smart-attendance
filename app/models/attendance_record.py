@@ -14,7 +14,7 @@ class AttendanceRecord(Base):
     session_id: Mapped[int] = mapped_column(ForeignKey("attendance_sessions.id"), index=True, nullable=False)
     matric: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
 
-    status: Mapped[str] = mapped_column(String(20), default="present", nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="absent", nullable=False)
     marked_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
 
     similarity_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
